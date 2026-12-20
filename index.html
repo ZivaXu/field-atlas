@@ -277,6 +277,92 @@ main:has(.scout) .controls{display:none}
  .rtools>div{max-width:100%}
 }
 @media(max-width:740px){main:has(.radar,.scout) .headline h1{width:fit-content;max-width:88%}}
+
+/* Single-page scene explorer */
+.top{height:60px;padding-top:0;flex-wrap:nowrap}
+main:has(.scout) .headline{margin:18px 0 12px}
+main:has(.scout) .headline h1{font-size:28px}
+.boardTools,.albumBar,.albumHead{display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap}
+.boardTools select,.albumHead select,#shipOrder{border:1px solid #dce2ed;background:#fff;color:#35435c;border-radius:8px;padding:6px 8px;font-size:13px}
+.boardTools .flag{width:18px;height:13px}
+.explain{font-size:12px;color:#626f83;margin:8px 0 12px}
+.srail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;gap:8px;overflow:visible}
+.srail button{text-align:left;padding:9px 13px;line-height:1.45;min-width:0;font-variant-numeric:tabular-nums}
+.srail button:hover{border-color:#2457f5}
+.srail button>span,.srail small{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.srail small{margin-top:4px}
+.srail b,.srail small span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.srail strong{font-weight:650;font-size:14px;color:#2559cc;white-space:nowrap}
+.srail i,.srail em{font-style:normal;white-space:nowrap;margin-left:auto}
+.srail em{font-weight:650;font-size:13px}
+.srail .positive{color:#097655}.srail .negative{color:#ae4e36}
+.srail .on :is(strong,em){color:#fff}
+.srail .flag{width:16px;height:11px;flex:none}
+.unfold{display:none}
+.albumBar{margin:16px 0 10px;scroll-margin-top:10px}
+.albumHead{justify-content:flex-start;margin-bottom:14px}.albumHead button{margin-left:auto;color:#2756bd}
+.albumGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 14px}
+.albumGrid .name small{color:#2559cc;font-weight:500}.albumGrid .pic{aspect-ratio:1.2}
+#album{margin:15px 0 23px}
+.spot{display:flex;gap:18px;align-items:stretch;padding:16px;background:#f3f6fb;border-radius:16px}
+.spotCopy{flex:1;min-width:0;padding:3px 5px}
+.spotCopy p{font-size:13px;margin:9px 0;color:#51607a}
+.spotLink{font-size:13px;color:#1755c4;text-align:left;font-weight:600}
+.spotStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));color:#53637a;font-size:12px}
+.spotStats b{display:block;color:#172b45;font-size:19px}
+.photos{display:flex;gap:10px;width:48%;overflow:auto;scroll-snap-type:x mandatory}
+.photos>div{flex:1 0 calc(50% - 5px);position:relative;scroll-snap-align:start}
+.photos .simage{width:100%;height:100%;max-width:none;min-height:186px;display:block}
+.photos img{position:absolute;inset:0}
+.photos .simage small{padding:5px 10px;font-size:12px;left:8px;bottom:8px;right:8px;text-align:left}
+.photos .level{font-size:11px;padding:4px 8px}
+.photos .save{top:7px;right:7px}
+.sourceList,.supplement>details{margin:10px 0 16px;border:1px solid #e0e6ef;border-radius:12px;padding:11px 14px}
+.sourceList>summary,.supplement>details>summary{color:#2154bd;font-size:14px;font-weight:550}
+.sourceList[open]>summary,.supplement>details[open]>summary{margin-bottom:12px}
+.rr summary{font-size:14px;color:#243753}
+.supplement{margin-top:24px}.marked{background:#ecf3ff}
+@media(max-width:1100px){
+ .albumGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .srail{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .spot{flex-direction:column}.photos{width:100%}.photos>div{flex-basis:32%}.photos .simage{min-height:200px}
+}
+@media(max-width:810px){
+ .albumGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .srail{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .srail:not(.expanded) button:nth-child(n+5):not(.on){display:none}
+ .srail:not(.expanded):has(.on:nth-child(n+5)) button:nth-child(4){display:none}
+ .unfold{display:flex;margin:8px auto 0;padding:3px 10px;color:#2455c7;font-size:13px}
+}
+@media(max-width:740px){
+ .top{height:54px}
+ main:has(.scout) .headline{display:flex;margin:11px 0 8px}
+ main:has(.scout) #counts{font-size:11px;margin:0}
+ .boardTools .squick{display:flex;justify-content:space-between;width:100%;flex-wrap:nowrap}
+ .boardTools .flag{display:none}
+ .boardTools .squick button{padding:5px 0;flex:auto;white-space:nowrap;font-size:12px}
+ .boardTools select{min-width:0;padding:5px 2px;font-size:12px;max-width:37%;flex:1}
+ .boardTools select:nth-child(2){flex:1.2}
+ .explain{margin:8px 0;font-size:11px}
+ .srail{gap:6px;padding:0}.srail button{padding:8px;font-size:13px}
+ .srail small,.srail i{font-size:10px}.srail .flag{width:13px;height:10px}
+ .srail strong,.srail em{font-size:12px}.srail button>span{flex-wrap:wrap}
+ .albumBar{margin:8px 0}.albumBar .squick button{padding:5px 7px;font-size:12px}
+ .albumGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 9px}
+ .spot{padding:11px;gap:10px}.spotCopy{padding:0}.spotStats{font-size:10px;grid-template-columns:19% 19% 31% 31%}.spotStats b{font-size:14px}
+ .spotCopy p,.spotLink{font-size:12px}.photos{gap:6px}.photos>div{flex-basis:calc(50% - 3px)}
+ .photos .simage{min-height:158px}.photos .simage small{padding:4px;font-size:10px;left:5px;bottom:5px;right:5px}
+ .photos .level{font-size:10px;padding:3px 5px}
+ .sourceList,.supplement>details{padding:9px}.rr summary{font-size:12px}
+ .ships .rrline span:nth-child(2):before{content:"2025 出口"}.ships .rrline span:nth-child(3):before{content:"同比增量"}.ships .rrline span:nth-child(4):before{content:"同比"}.ships .rrline span:nth-child(5):before{content:"3 年复合 "}
+}
+@media(max-width:375px){.srail small:last-child{flex-wrap:wrap}.srail small:last-child i{margin-left:0}.albumBar svg{display:none}.spotStats b{font-size:12px}}
+.photos .save{position:absolute;z-index:1}
+.albumFilter{gap:10px;margin:0 0 14px}
+.albumFilter div{display:flex;gap:4px}
+.albumFilter button{padding:5px 9px}
+.srail small span{white-space:normal;line-height:1.35;text-align:left}
+@media(max-width:740px){.albumFilter{gap:4px}.albumFilter button{font-size:12px;padding:5px 7px}.photos .save{width:26px;height:26px}.photos .save svg{width:15px}.srail small span{overflow-wrap:anywhere}}
 .sheetDE{background-image:url("img/sheet-DE.webp")}
 .sheetIT{background-image:url("img/sheet-IT.webp")}
 .sheetUK{background-image:url("img/sheet-UK.webp")}
@@ -306,9 +392,9 @@ function gulf(){
  ['AE','阿联酋 · 从一次性活动转向布草补货','上轮 5 款中，3 款首批亏损。冷感巾启动费前利润率 28.8%，首批利润约 $136，压力下亏 $53。兑换腕带启动费前利润率 19.5%，压力下亏 $128。','a2','酒店会统一管理泳池浴巾和躺椅。用百条起订的无枕微纤维侧袋版验证清点与布草周转，区别于单次活动礼品。','先拿 2 家各 40 条的有效订单。若需含枕、指定棉料或高温洗涤后变形，先核新报价，旧模型作废。']]
  const box=groups.map(([c,n,old,id,reason,next])=>{
  const t=byId(id),m=t.m,k=M[c][4]
- return `<article class="bundle gulf"><h3 class="line">${flag(c)}${n}</h3><p>${old}</p><button data-id="${id}" class="feature"><img alt="" src="${images[t.imgs[0]]}"><span><b>#${m.pos}　${t.name} ↗</b><br>试报 ${money(k,t.u[10])} /${t.unit}　首批 ${t.qty} ${t.unit}</span></button><p>${reason}</p><div class="scenarioRow">${[['采购池',miniUSD(m.reach)],['投入',usd(m.cash,0)],['首批利润',usd(m.first,0)],['利润率',pct(m.profitRate)],['压力利润',usd(m.stress,0)],['保本量',m.min+t.unit]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div><p class="fine">${next}</p><div class="links">${t.routes.map(([a,b])=>ref(a,b)).join('')}</div></article>`
+ return `<article class="bundle gulf"><h3 class="line">${flag(c)}${n}</h3><p>${old}</p><button data-id="${id}" class="feature"><img alt="" src="${images[t.imgs[0]]}"><span><b>${t.name} ↗</b><br>试报 ${money(k,t.u[10])} /${t.unit}　首批 ${t.qty} ${t.unit}</span></button><p>${reason}</p><div class="scenarioRow">${[['采购池',miniUSD(m.reach)],['投入',usd(m.cash,0)],['首批利润',usd(m.first,0)],['利润率',pct(m.profitRate)],['压力利润',usd(m.stress,0)],['保本量',m.min+t.unit]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div><p class="fine">${next}</p><div class="links">${t.routes.map(([a,b])=>ref(a,b)).join('')}</div></article>`
  }).join('')
- $('#results').innerHTML=`<div class="bar intro fine"><span>沿用相同门槛。上一轮海湾 9 款中有 6 款首批亏损。本轮新增 8 款海湾产品，两款进入优先试销。</span><button data-tam>评分标准 ↗</button></div><div class="plans">${box}</div><p class="summaryBox"><b>优先谈沙特手胶，阿联酋先试洗。</b> 沙特手胶的报价有更大的降价空间。躺椅巾按当前成本，达到利润和压力门槛的试报底线为 AED43.39，距 AED45 仅 AED1.61。售罄利润与试购回款不同。按基准试购量，手胶扣除整批支出后约余 $206，椅巾约余 $298。两款均未拿到买方订单。点击上方产品查看来源、替代成本和回本门槛。</p>`
+ return `<div class="bar intro fine"><span>沿用相同门槛。上一轮海湾 9 款中有 6 款首批亏损。本轮新增 8 款海湾产品，两款进入优先试销。</span><button data-tam>评分标准 ↗</button></div><div class="plans">${box}</div><p class="summaryBox"><b>优先谈沙特手胶，阿联酋先试洗。</b> 沙特手胶的报价有更大的降价空间。躺椅巾按当前成本，达到利润和压力门槛的试报底线为 AED43.39，距 AED45 仅 AED1.61。售罄利润与试购回款不同。按基准试购量，手胶扣除整批支出后约余 $206，椅巾约余 $298。两款均未拿到买方订单。点击上方产品查看来源、替代成本和回本门槛。</p>`
 }
 function guard(t){
  if(!t.batch)return ''
@@ -317,7 +403,7 @@ function guard(t){
 }
 
 function team(){
- const inputs=[['单推意大利巾垫',[['m3',240]]],['单推英国干袋',[['m5',240]]],['两款分配同一份预算',[['m3',90],['m5',150]]],['沙特手胶＋阿联酋椅巾',[['s1',120],['a2',103]]],['前四款平均分配',[['m3',60],['m5',60],['s1',60],['e0',60]]]]
+ const inputs=[['单推意大利巾垫',[['m3',240]]],['单推英国干袋',[['m5',240]]],['两款分配同一份预算',[['m3',90],['m5',150]]],['沙特手胶＋阿联酋椅巾',[['s1',120],['a2',103]]],['四款平均分配',[['m3',60],['m5',60],['s1',60],['e0',60]]]]
  const scheme=inputs.map(([name,lines])=>{
  const cases=lines.map(([id,n])=>{
  const t=byId(id),m=t.m
@@ -329,21 +415,13 @@ function team(){
  <div class="fine">${cases.map(({t,n,q,need})=>t.name+' · 联系 '+n+' 家，试购约 '+fmt(Math.round(q))+' '+t.unit+'，保本至少需 '+need+' 家按假设订量付款').join('<br>')}</div>
  <div class="scenarioRow">${[['可联系池','reach'],['试购额','gross'],['整批投入','cash'],['回款差额','delta'],['低情景差额','low']].map(([l,k])=>`<div><small>${l}</small><b class="${['low','delta'].includes(k)?tone(sum(k)):''}">${miniUSD(sum(k))}</b></div>`).join('')}</div></article>`
  }).join('')
- $('#results').innerHTML=`<div class="bar intro fine"><span>一人全年最多联系 240 家，海湾两款合计 223 家，余下 17 家不重复分配。以下五种互斥方案不随筛选改变。</span><button data-tam>查看规则 ↗</button></div><div class="plans">${scheme}</div>
+ return `<div class="bar intro fine"><span>一人全年最多联系 240 家，海湾两款合计 223 家，余下 17 家不重复分配。以下五种互斥方案不随筛选改变。</span><button data-tam>查看规则 ↗</button></div><div class="plans">${scheme}</div>
  <p class="summaryBox"><b>建议先验证意大利巾垫。</b> 在以上五种方案中，低情景下只有单推巾垫仍覆盖预计整批投入。先向浴场拿到至少 189 条的有效订单，再按 300 条档核价。英国干袋优先拼单或缩批，达不到 312 个回本量时不按 500 个档备货。</p><p class="fine">各方案均假设首批一次性采购。试购额按预期需求计算，回款差额只计本批能交付的量，扣除销售预留和全批投入，余货回款暂按零。低情景固定联系数，转化率和每单件数各取 65%。以平均件数作规划，无成交保证，尚未扣除开发人员、样品推广等未列成本。</p>`
 }
 
 const miniUSD=x=>x>=10000?'$'+(x/10000).toLocaleString('zh-CN',{maximumFractionDigits:x>=1000000?0:1})+'万':usd(x,x<10?1:0)
 const levelName=['','优先试销','条件试销','仅验证','淘汰']
 const chip=t=>`<span class="grade g${t.rank}">${levelName[t.rank]}</span>`
-let full=false,mode=0
-function choices(){
- const count=all.filter(t=>t.rank<4).length
- $('#facets .guide').innerHTML='看选品标准 '+icon('out',14)
- if(page===0)$('#controls2').innerHTML=`<div class="segment"><button data-full="0" class="${full?'':'on'}">全部 23</button><button data-full="1" class="${full?'on':''}">新增 11</button></div>`
- else if(page===1)$('#controls2').innerHTML=`<div class="segment">${['市场与排名','首批利润','评分明细','首年组合','海湾复盘'].map((x,i)=>`<button data-mode="${i}" class="${active(mode===i)}">${x}</button>`).join('')}</div>`
- else $('#controls2').innerHTML=''
-}
 function sized(t){
  const m=t.m
  const cell=(s,key)=>`<div><small>${s}</small><b>${miniUSD(m[key])}</b><span>${miniUSD(m.low[key])} – ${miniUSD(m.high[key])}</span></div>`
@@ -363,7 +441,7 @@ const dims=['TAM','可服务','可联系','需求证据','补购','启动费前�
 const caps=[10,10,10,10,5,15,10,10,10,5,5]
 function review(t){
  const m=t.m
- return `<div class="recap"><div class="bar"><strong>综合 #${m.pos}　${m.score} 分</strong>${chip(t)}</div><p>${m.move}</p>${guard(t)}<div class="fine">${m.why.join(' · ')}</div>
+ return `<div class="recap"><div class="bar"><strong>首批试销条件 · ${m.score} 分</strong>${chip(t)}</div><p>${m.move}</p>${guard(t)}<div class="fine">${m.why.join(' · ')}</div>
  <details><summary>品类 ${m.cs}/45　产品 ${m.ps}/55　查看分项</summary><div class="scoreList">${[...m.category,...m.product].map((v,i)=>`<div><span>${dims[i]}</span><b>${v}/${caps[i]}</b></div>`).join('')}</div><button class="guide" data-tam>评分标准与淘汰条件 ↗</button></details></div>`
 }
 function scene(t,i){
@@ -382,7 +460,7 @@ function guide(){
  const g=$('#guide')
  g.innerHTML=`<div class="dialogbar bar"><strong>好外贸品类与产品怎么选</strong>${closeBtn}</div><div class="introbox">
  <h2>先排除亏损，再比较投入回报</h2>
- <p>按面向中国供应链的小型 B 端团队设计。五国共 23 款，保留 12 款，新增 11 款。新增款中 8 款位于海湾。综合榜先按决策档位，再按总分、首批利润排列。高分不能抵消现金风险。</p>
+ <p>按面向中国供应链的小型 B 端团队设计。五国共 23 款，保留 12 款，新增 11 款。新增款中 8 款位于海湾。高分不能抵消现金风险。</p>
  <h3>好品类 · 45 分</h3><p>品类分至少 28，需求证据至少 6/10。优先有持续补货、有明确采购方、现有渠道能销售的品类。三个规模指标各占 10 分，需求证据 10 分，补购潜力 5 分。</p>
  <h3>好产品 · 55 分</h3><p>产品分至少 33。启动费前利润率 15 分，首批收益与抗压 10 分，竞争余地 10 分，差异化 10 分，定制便利与低投入各 5 分。采购和物流沿用历史试算，未询得目标改款的实盘报价。</p>
  <h3>四档决策，门槛先于分数</h3>
@@ -397,28 +475,13 @@ function guide(){
  <p>TAM　2.5 万 / 10 万 / 30 万 / 100 万 / 300 万<br>SAM　4 千 / 1.2 万 / 3 万 / 6 万 / 12 万<br>可联系池　1 千 / 3 千 / 8 千 / 1.6 万 / 3 万<br>启动费前利润率　10 / 20 / 25 / 30 / 40%<br>首批利润（5 分）　1 / 100 / 200 / 500 / 1,000<br>压力利润 ÷ 投入（5 分）　−15 / −5 / 0 / 5 / 15%</p>
  <p>投入为整批到仓成本加启动费。从 5 分起，依次达到 $801、1,501、2,501、4,001、6,001 各扣 1 分。定制便利按无、轻、深分别给 5、4、1 分。竞争从极高、高、中高、中至低依次给 2、4、6、8、10 分。</p>
  <p>需求、差异化和补购为分析判断，按 1–5 档分别乘 2、2、1。需求从相邻品信号到同品评价和渠道采用，差异化从换图案到可量化节省，补购从低频耐用到多场周转与耗材。没有实测前均为判断。</p></details>
- <h3>利润口径</h3><p>首页首批利润等于未税销售额减到仓成本、销售预留和启动费，利润率用同一利润除以销售额。评分沿用启动费前利润率，计算时加回启动费。压力情景按批价降 10%、到仓成本升 20% 同时发生。现金保本件数将未售余货按零回款处理。未计固定人工、获客、融资、所得税及其他未列费用。试算改价不会改写基准排行榜。</p></div>`
+ <h3>利润口径</h3><p>首页首批利润等于未税销售额减到仓成本、销售预留和启动费，利润率用同一利润除以销售额。评分沿用启动费前利润率，计算时加回启动费。压力情景按批价降 10%、到仓成本升 20% 同时发生。现金保本件数将未售余货按零回款处理。未计固定人工、获客、融资、所得税及其他未列费用。试算改价不会改写基准测算。</p></div>`
  if(!g.open)g.showModal();g.scrollTop=0
-}
-function league(){
- const head=(name,k)=>`<th><button data-sort="${k}" class="${sort===k?'sorted':''}">${name} ${icon('sort',12)}</button></th>`
- const headers=mode===0?head('总分','score')+head('当地 TAM','tam')+head('B 端 SAM','sam')+head('联系数','touch')+head('可联系采购池','reach')+head('首年试购额','som')+head('首批利润','first')+head('利润率','profitRate')+head('试购回款差额','realized'):mode===1?head('采购价','cost')+'<th>到仓</th><th>未税批价</th><th>数量</th><th>回本件数</th>'+head('投入','cash')+head('销售额','revenue')+head('首批利润','first')+head('利润率','profitRate')+head('压力利润','stress'):head('总分','score')+head('品类 /45','cs')+head('产品 /55','ps')+dims.map((d,i)=>`<th>${d} /${caps[i]}</th>`).join('')
- const notes=['市场规模为美元 / 年。利润和利润率均按首批售罄计算，已扣启动费。每款独占同一人力预算，不可加总。点击产品查看区间、来源和开发假设。','按基础报价核算。首批售罄利润和利润率已扣启动费，未扣公司固定开支及所得税。采购、投入、销售额和利润为美元，到仓和未税批价为当地货币。压力测试同时下调批价 10%、上调到仓成本 20%。','品类 45 分加产品 55 分。先按决策档位排序，再比较总分。分项越高越适合轻资产进入。']
- const cash=n=>`<td class="${tone(n)}">${usd(n,0)}</td>`
- $('#results').innerHTML=`<div class="bar fine intro"><span>${notes[mode]}</span><button data-help>下载测算表 ${icon('download',14)}</button></div><div class="tablewrap"><table class="league"><thead><tr>${head('综合顺位 · 产品','curated')}<th>国家</th><th>决策</th>${headers}</tr></thead><tbody>${shown.map(t=>{
- const m=t.m,u=t.u,cur=M[t.c][4]
- let cells=mode===0?`<td><b>${m.score}</b></td><td>${miniUSD(m.tam)}</td><td>${miniUSD(m.sam)}</td><td>${m.touch}</td><td>${miniUSD(m.reach)}</td><td>${miniUSD(m.som)}</td>${cash(m.first)}<td>${pct(m.profitRate)}</td>${cash(m.realized)}`:mode===1?`<td>${t.price}</td><td>${money(cur,m.land*M[t.c][2])}</td><td>${money(cur,u[10])}</td><td>${fmt(t.qty)} ${t.unit}</td><td>${m.first<0?'售罄仍亏':fmt(m.min)}</td><td>${usd(m.cash,0)}</td>${cash(m.revenue)}${cash(m.first)}<td>${pct(m.profitRate)}</td>${cash(m.stress)}`:[m.score,m.cs,m.ps,...m.category,...m.product].map(x=>'<td>'+x+'</td>').join('')
- return `<tr data-id="${t.id}"><td><button data-id="${t.id}" class="line"><span class="ordinal">${String(m.pos).padStart(2,'0')}</span><img class="mini" alt="" src="${images[t.imgs[0]]}">${t.name}${t.batch?'<small class="fresh">新</small>':''}</button></td><td><div class="line">${flag(t.c)}${M[t.c][0]}</div></td><td>${chip(t)}</td>${cells}</tr>`
- }).join('')}</tbody></table></div><p class="fine" style="margin-top:10px">综合顺位固定，点表头按单个指标排序。首批利润按售罄计，试购回款差额只计预计试购量和首批数量的较小值，扣销售预留及整批支出。${mode===1?'新增款的替代成本见详情及下载表。':''}</p>`
 }
 
 const breadth=['通用场景','细分场景'],level=['无需定制','需轻定制','需深度定制']
 let breadthIx=-1,levelIx=-1,viable=false
 const qualifies=t=>(breadthIx<0||t.scope===breadthIx)&&(levelIx<0||t.custom===levelIx)&&(!viable||t.m.stress>0)
-function facets(){
- const segment=(key,arr,v)=>`<div class="segment">${arr.map((s,i)=>`<button data-${key}="${i}" class="${active(i===v)}" aria-pressed="${i===v}">${s}</button>`).join('')}</div>`
- $('#facets').innerHTML=segment('breadth',breadth,breadthIx)+segment('level',level,levelIx)+`<button class="positiveOnly ${active(viable)}" data-viable aria-pressed="${viable}"><span>${viable?'✓':''}</span>压力后仍盈利</button><button class="guide" data-tam>看选品标准 ${icon('out',15)}</button>`
-}
 function badge(t){
  return `<span class="level l${t.custom}" title="${t.change}">${level[t.custom]}</span>`
 }
@@ -471,14 +534,13 @@ const icon=(n,size=18)=>`<svg aria-hidden="true" width="${size}" height="${size}
 document.querySelectorAll('[data-icon]').forEach(b=>b.innerHTML=icon(b.dataset.icon,b.id?21:18))
 const fmt=n=>Number(n).toLocaleString('en-US'),money=(p,n,d=2)=>(n<0?'−':'')+p+(p.length>1?' ':'')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),usd=(n,d=2)=>money('$',n,d),pct=n=>(n*100).toFixed(1)+'%',tone=n=>n<0?'negative':'positive',flag=c=>`<img class="flag" alt="" src="${M[c][5]}">`,esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const ref=(l,u)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)} ${icon('out',13)}</a>`
-const stages=levelName,tabs=['国家图库','原案排名','收藏','场景选品','增长榜'],sorts={curated:'综合顺位',tam:'当地市场 TAM',sam:'可服务市场 SAM',reach:'可联系采购池',som:'预计试购额',score:'总分',profitRate:'首批利润率',revenue:'首批销售额',first:'首批利润',cost:'采购价从低到高',realized:'试购回款差额',touch:'可联系主体',stress:'压力利润',cash:'备货及启动投入',cs:'品类得分',ps:'产品得分'},cats=['全部','户外','派对']
 function calc(u){
  const r=M[u[0]][2],land=((u[4]+u[5]+u[6])*(1+u[7])+u[8])*r,per=u[10]*(1-u[9])-land
  const revenue=u[10]*u[3]/r,first=per*u[3]/r-u[11];return {revenue,profitRate:first/revenue,land,per,margin:per/u[10],first,cost:u[4],r}
 }
 let stars=new Set()
 try{stars=new Set(JSON.parse(localStorage.getItem('fa.saved.v1')||'[]').filter(id=>all.some(t=>t.id===id)))}catch{}
-let page=4,cat=0,markets=[],ranks=[],sort='curated',query='',view=0,shown=[],at=0,pic=0,scenario=0,timer
+let query='',view=0,shown=[],at=0,pic=0,scenario=0,timer
 const active=b=>b?'on':'',saved=t=>stars.has(t.id),byId=id=>all.find(t=>t.id===id)
 function saveBtn(t){return `<button class="save ${active(saved(t))}" data-star="${t.id}" aria-pressed="${saved(t)}" aria-label="${saved(t)?'取消收藏':'收藏'}${t.name}">${icon('save',19)}</button>`}
 function toggleStar(id){
@@ -486,59 +548,22 @@ function toggleStar(id){
  let msg=stars.has(id)?'已加入收藏':'已取消收藏'
  try{localStorage.setItem('fa.saved.v1',JSON.stringify([...stars]))}catch{msg+=' · 仅本次有效'}
  if(!detail.open){$('#toast').textContent=msg;$('#toast').className='show';clearTimeout(timer);timer=setTimeout(()=>$('#toast').className='',1500)}
- if(page===2&&!detail.open)render()
+ if(onlySaved&&!detail.open)updateAlbum()
  else{navigation();document.querySelectorAll('[data-star="'+id+'"]').forEach(b=>b.outerHTML=saveBtn(byId(id)))}
 }
 function navigation(){
- $('#nav').innerHTML=[4,3,0,1,2].map(i=>`<button data-tab="${i}" class="${active(page===i)}" aria-pressed="${page===i}">${icon(['grid','graph','save','mountain','graph'][i],19)}${tabs[i]}${i===2&&stars.size?'<small>'+stars.size+'</small>':''}</button>`).join('')
-}
-const toggled=(a,k)=>a.includes(k)?a.filter(x=>x!==k):[...a,k]
-function options(){
- const choice=(name,array,set,label)=>`<div class="line">${array.map(k=>`<button data-${name}="${k}" class="${active(set.includes(k))}" aria-pressed="${set.includes(k)}">${label(k)}</button>`).join('')}</div>`
- $('#options').innerHTML=`<h3>国家 / 地区</h3>${choice('market',countries,markets,k=>M[k][0])}<h3>决策档位</h3>${choice('rank',[1,2,3],ranks,k=>stages[k])}<h3>排序方式</h3><select aria-label="排序方式" id="sort">${Object.keys(sorts).map(k=>`<option value="${k}" ${sort===k?'selected':''}>${sorts[k]}</option>`).join('')}</select><div class="bar"><button data-reset="filters">重置筛选</button><button class="on" data-done>完成</button></div>`
- $('#sort').onchange=e=>{sort=e.target.value;render()}
-}
-function filterOpen(b){$('#options').hidden=!b;$('#filter').setAttribute('aria-expanded',b);if(b)options()}
-function reset(tab=page){page=tab;full=false;mode=0;markets=[];ranks=[];breadthIx=levelIx=-1;viable=false;cat=0;query='';sort='curated';$('#search').value='';filterOpen(false);render()}
-function result(){
- const pool=all.filter(t=>(page===2||!full||t.batch)&&qualifies(t)&&(page!==2||saved(t))&&(!markets.length||markets.includes(t.c))&&(!ranks.length||ranks.includes(t.rank))&&query.toLowerCase().trim().split(/\s+/).every(s=>s==='sup'?t.activity.aliases.split(' ').includes('SUP'):[...M[t.c].slice(0,2),t.c,t.name,t.en,t.activity.cn,t.activity.en,t.activity.aliases,t.activity.signal,t.activity.stage,t.spec,t.cat,t.hook,t.buyer,t.reach,t.change,t.gate,breadth[t.scope],level[t.custom],t.story,t.idea,t.buy,t.city,t.group,t.risk,...t.base,...t.links.map(l=>l[0])].join(' ').toLowerCase().includes(s)))
- $('#cats').innerHTML=cats.map((c,i)=>`<button class="${active(i===cat)}" data-cat="${i}" aria-pressed="${i===cat}">${i?icon(i===1?'mountain':'party',18):''}${i?c+'用品':c}<small>${pool.filter(t=>!i||t.cat===c).length}</small></button>`).join('')
- return pool.filter(t=>!cat||t.cat===cats[cat]).sort((a,b)=>sort==='curated'?a.m.pos-b.m.pos:sort==='cost'?a.u[4]-b.u[4]:b.m[sort]-a.m[sort])
+ $('#nav').hidden=true
+ const btn=$('[data-saved]')
+ if(btn)btn.innerHTML=icon('save',15)+' 收藏 '+stars.size
 }
 function render(){
+ for(let el of ['.controls','#facets','#jump','#filters'])$(el).hidden=true
+ discover()
  navigation()
- $('.controls').hidden=page>=3
- if(page>=3){for(let s of ['#facets','#jump','#filters'])$(s).hidden=true;$('.search').hidden=false;if(page===4)radar();else discover();return}
- const plan=page===1&&mode>=3
- for(let id of ['#cats','#facets','#jump','#filters','.filter','.search'])$(id).hidden=plan
- shown=result();facets();choices()
- const codes=countries.filter(c=>shown.some(t=>t.c===c))
- $('#jump').innerHTML=countries.map(c=>'<button class="'+active(markets.includes(c))+'" data-focus="'+c+'" aria-pressed="'+markets.includes(c)+'">'+flag(c)+M[c][0]+'</button>').join('')
- $('#title').textContent=page?tabs[page]:'派对与户外选品'
- $('#counts').textContent=codes.length+' 个市场  ·  '+shown.length+' 款产品'
- $('#view').hidden=page===1
- $('#view').innerHTML=['场景图','产品图'].map((v,i)=>`<button data-view="${i}" class="${active(view===i)}" aria-pressed="${view===i}">${icon(i?'box':'photo',17)}${v}</button>`).join('')
- const n=markets.length+ranks.length+(sort!=='curated')
- $('#filter').className=active(n)
- $('#filter').innerHTML=icon('filter')+'筛选'+(n?' '+n:'')
- $('#filters').innerHTML=markets.map(c=>`<button class="chip" data-market="${c}">${M[c][0]} ${icon('x',14)}</button>`).join('')+ranks.map(k=>`<button class="chip" data-rank="${k}">${stages[k]} ${icon('x',14)}</button>`).join('')+(sort!=='curated'?`<button class="chip" data-sort="curated">${sorts[sort]} ${icon('x',14)}</button>`:'')
- if(!$('#options').hidden)options()
- if(plan&&mode===4){shown=all;$('#counts').textContent='海湾复盘 · 2 款优先试销';gulf();return}
- if(plan){$('#counts').textContent='一人 · 240 家 · 5 个方案';filterOpen(false);team();return}
- if(!shown.length){
- const noFav=page===2&&!stars.size
- $('#results').innerHTML=`<div class="empty">${icon(noFav?'save':'search',30)}<h2>${noFav?'点击照片上的书签，收藏感兴趣的产品':'没有符合条件的产品'}</h2><button data-tab="${noFav?0:page}">${noFav?'浏览灵感板':'清除搜索与筛选'}</button></div>`;return
- }
- if(page===1){league();return}
- const cols=codes.length
- $('#results').innerHTML=`<div class="board ${view?'product':''}" style="--cols:${cols}">${codes.map(c=>{
- let group=shown.filter(t=>t.c===c)
- return `<section><button class="country" data-focus="${c}" title="${markets.length===1?'查看全部市场':'只看'+M[c][0]}">${flag(c)}${M[c][0]}<small>${group.length}</small>${icon(markets.length===1?'back':'out',17)}</button><div class="tiles" style="--n:${cols===1?4:cols===2?2:1}">${group.map(card).join('')}</div></section>`
- }).join('')}</div>`
 }
 function card(t){
  const price=t.id==='e6'?'压力成本':'参考'
- return `<article class="tile"><button class="open" data-id="${t.id}"><span class="pic" style="--h:${t.ratio}"><img loading="lazy" decoding="async" src="${images[t.imgs[view?t.imgs.length-1:0]]}" alt="${t.name}${view?'产品参考':'使用场景'}">${badge(t)}${activityLabel(t)}</span><span class="name"><span class="ordinal">#${t.m.pos}</span> ${t.name}</span><span class="sub">${chip(t)}<span>${t.cat} · ${breadth[t.scope]}</span></span><span class="sub unitPrice">TAM ${miniUSD(t.m.tam)}　·　首批 ${fmt(t.qty)} ${t.unit}</span><span class="profitPair">售罄利润 <b class="${tone(t.m.first)}">${usd(t.m.first,0)}</b><i></i>利润率 <b class="${tone(t.m.profitRate)}">${pct(t.m.profitRate)}</b></span>${activitySummary(t)}</button>${saveBtn(t)}</article>`
+ return `<article class="tile"><button class="open" data-id="${t.id}"><span class="pic" style="--h:${t.ratio}"><img loading="lazy" decoding="async" src="${images[t.imgs[view?t.imgs.length-1:0]]}" alt="${t.name}${view?'产品参考':'使用场景'}">${badge(t)}${activityLabel(t)}</span><span class="name">${t.name}</span><span class="sub">${chip(t)}<span>${t.cat} · ${breadth[t.scope]}</span></span><span class="sub unitPrice">TAM ${miniUSD(t.m.tam)}　·　首批 ${fmt(t.qty)} ${t.unit}</span><span class="profitPair">售罄利润 <b class="${tone(t.m.first)}">${usd(t.m.first,0)}</b><i></i>利润率 <b class="${tone(t.m.profitRate)}">${pct(t.m.profitRate)}</b></span>${activitySummary(t)}</button>${saveBtn(t)}</article>`
 }
 const closeBtn=`<button class="circle" aria-label="关闭" data-close>${icon('x',19)}</button>`
 function gallery(t,i){
@@ -564,10 +589,10 @@ function show(id){
  ${t.buy?'<p><b>采购场景　</b>'+t.buy+'</p>':''}
  <section><h3>${t.rank===4?'原方案与复核条件':'差异化与验证建议'}</h3><p>${a[7]}</p>${t.risk?'<p><b>风险　</b>'+t.risk+'</p>':''}${t.id==='p8'?`<button class="primary" data-file="${DB.files.findIndex(f=>f[0].endsWith('.pdf'))}">${icon('download')}下载双语试玩卡 PDF</button>`:''}</section>
  <section><h3>市场需求与竞争</h3><p><b>当地信号　</b>${a[4]}</p><p><b>竞品与价格　</b>${a[5]}</p></section>
- <section id="profitSection"><h3>${t.u?'采购与 B 端利润测算':'历史报价'} </h3><p>${a[6]}</p>${t.u?'<div class="profit"></div><div class="fine">利润率 ＝ 首批利润 ÷ 未税销售额。假设全部售出，已扣一次性启动费，未扣固定人工、获客、融资、所得税或滞销损失。调整仅影响下方试算，首页和排名保留基准值。</div>':`<div class="fine">${t.qty} ${t.unit}参考价 ${t.price} /${t.unit}，未建立利润模型。</div>`}</section>
+ <section id="profitSection"><h3>${t.u?'采购与 B 端利润测算':'历史报价'} </h3><p>${a[6]}</p>${t.u?'<div class="profit"></div><div class="fine">利润率 ＝ 首批利润 ÷ 未税销售额。假设全部售出，已扣一次性启动费，未扣固定人工、获客、融资、所得税或滞销损失。调整仅影响下方试算，首页保留基准值。</div>':`<div class="fine">${t.qty} ${t.unit}参考价 ${t.price} /${t.unit}，未建立利润模型。</div>`}</section>
 
  <section><h3>资料与来源</h3><div class="links">${t.links.map(([l,u])=>ref(l,u)).join('')}${t.post?ref(t.social||'社交媒体',t.post):''}${ref('Google Trends · 近 5 年',trend)}</div></section></div></div>`
- gallery(t,view&&page!==1?t.imgs.length-1:0)
+ gallery(t,view?t.imgs.length-1:0)
  model(t,0)
  if(!detail.open)detail.showModal()
  detail.scrollTop=0
@@ -592,7 +617,7 @@ function model(t,i){
 }
 function resources(){
  res.innerHTML=`<div class="bar dialogbar"><strong>研究资料与测算口径</strong>${closeBtn}</div><div class="inner">${DB.files.map(([f],i)=>`<button class="file" data-file="${i}"><span class="${f.endsWith('pdf')?'pdf':''}">${f.split('.').pop().toUpperCase()}</span>${f.replace(/\.[^.]+$/,'')}${icon('download')}</button>`).join('')}
- <section><h3>如何阅读这份选品板</h3><p>汇总德国、意大利、英国、阿联酋及沙特的 23 款产品。优先级综合考虑需求证据、差异化、试单门槛和渠道条件。综合排名按本版测算。</p><p>11 款新品的产品与场景图、全部扩品图为 AI 生成示意，不能用作成交或实测证据。原有款的照片来源可在详情查看。图片用于内部选品参考，未核实商业使用授权。报价与需求信号沿用原调研时点，链接和外部数据需联网查看。收藏保存在当前浏览器。</p></section>
+ <section><h3>如何阅读这份选品板</h3><p>汇总德国、意大利、英国、阿联酋及沙特的 23 款产品。优先级综合考虑需求证据、差异化、试单门槛和渠道条件。场景综合分用于筛选市场，产品详情中的试销条件用于审核首批投入。</p><p>11 款新品的产品与场景图、全部扩品图为 AI 生成示意，不能用作成交或实测证据。原有款的照片来源可在详情查看。图片用于内部选品参考，未核实商业使用授权。报价与需求信号沿用原调研时点，链接和外部数据需联网查看。收藏保存在当前浏览器。</p></section>
  <section><h3>利润对比按基础情景计算</h3><p>采购为单个销售单位的美元参考成本。批价是给当地 B 端客户的未税假设价，实际价格待询盘确认。汇率沿用各表假设，每美元折合 0.88 欧元、0.76 英镑、3.67 迪拉姆或 3.75 沙特里亚尔。</p>
  <p>到仓成本 ＝〔（采购＋包装升级＋运保）×（1＋进口费用缓冲率）＋本地交付〕× 汇率</p><p>首批利润 ＝ 整批未税销售额 − 整批到仓成本 − 销售费用预留 − 启动费<br>首批利润率 ＝ 首批利润 ÷ 整批未税销售额<br>评分沿用启动费前利润率，即（首批利润 ＋ 启动费）÷ 销售额。以上金额统一折算为美元。</p><p>试算假设首批全部售出，尚未扣除团队固定开支、所得税和滞销损失。样品、合规、运费与实际税费需按交付条件复核。</p></section></div>`
  res.showModal();res.scrollTop=0
@@ -604,32 +629,16 @@ function download(i){
 }
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-to-calc]')){document.querySelector('#profitSection').scrollIntoView({block:'start'});return}
- if(!e.target.closest('.filter'))filterOpen(false)
+
  const b=e.target.closest('button,tr[data-id]')
  if(!b)return
  const d=b.dataset
- if(b.id==='home'){view=0;topic='pad';rdTab=0;rdSort='total';rdParty=false;rdMarket='';reset(4)}
+ if(b.id==='home'||'clearall'in d){resetBoard();window.scrollTo(0,0)}
  else if(b.id==='files'||b.id==='help'||'help'in d)resources()
- else if(b.id==='filter')filterOpen($('#options').hidden)
  else if('tam'in d)guide()
  else if('scene'in d)enlarge(shown[at],+d.scene)
- else if('allnew'in d){full=!full;render()}
- else if('mode'in d){mode=+d.mode;sort='curated';render()}
- else if('full'in d){reset(0);full=d.full==='1';render()}
- else if('breadth'in d){breadthIx=breadthIx===+d.breadth?-1:+d.breadth;render()}
- else if('level'in d){levelIx=levelIx===+d.level?-1:+d.level;render()}
- else if('viable'in d){viable=!viable;render()}
- else if('tab'in d){if(page>=3||+d.tab>=3||page===+d.tab||b.closest('.empty'))reset(+d.tab);else{page=+d.tab;full=false;sort='curated';mode=0;render()}}
- else if('cat'in d){cat=+d.cat;render()}
- else if('view'in d){view=+d.view;render()}
- else if('done'in d)filterOpen(false)
- else if('reset'in d){markets=[];ranks=[];breadthIx=levelIx=-1;viable=false;sort='curated';render()}
- else if('market'in d){markets=toggled(markets,d.market);render()}
- else if('focus'in d){markets=markets.length===1&&markets[0]===d.focus?[]:[d.focus];render();window.scrollTo(0,0)}
- else if('rank'in d){ranks=toggled(ranks,+d.rank);render()}
- else if('sort'in d){sort=d.sort;render()}
  else if('star'in d)toggleStar(d.star)
- else if('id'in d)show(d.id)
+ else if('id'in d){shown=b.closest('#album')?albumItems():b.closest(".gulf")?["s1","a2"].map(byId):currentItems;show(d.id)}
  else if('close'in d)b.closest('dialog').close()
  else if('file'in d)download(+d.file)
  else if('pic'in d)gallery(shown[at],+d.pic)
@@ -641,71 +650,35 @@ for(const dlg of [detail,res,$('#guide')])dlg.addEventListener('click',e=>{
  const r=dlg.getBoundingClientRect()
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()
 })
-detail.addEventListener('close',()=>{if(page===2)render()})
+detail.addEventListener('close',()=>{if(onlySaved)updateAlbum()})
 $('#search').oninput=e=>{query=e.target.value;render()}
 document.addEventListener('keydown',e=>{
- if($('#guide').open)return; if(e.key==='Escape')filterOpen(false)
+ if($('#guide').open)return; 
  if(e.target.matches('input,select')||e.metaKey||e.ctrlKey||e.altKey)return
  if(detail.open&&['ArrowLeft','ArrowRight'].includes(e.key)){
  const next=shown[at+(e.key==='ArrowRight'?1:-1)]
  if(next)show(next.id)
  }else if(!detail.open&&!res.open&&e.key==='/'){e.preventDefault();$('#search').focus()}
 })
-let rdMarket='',rdTab=0,rdSort='total',rdLimit=18,rdWhat='base',rdSelected='',rdParty=false
+let rdMarket='',rdSort='total',rdWhat='base',shipSort='yoy'
 const scMoney=x=>x==null?'—':(x<0?'−':'')+scUSD(Math.abs(x))
 const rdNum=x=>x==null?'—':humans(Math.round(x))
 const rdPg=[['total','综合分'],['activity','活动分'],['product','产品分'],['growth','历史增速'],['delta','活动新增 TAM'],['forecast','活动预测 TAM'],['pdelta','产品新增 TAM'],['pt','产品预测 TAM']]
-function rdRows(){
- let base=scout.pool.filter(r=>(!rdMarket||rdMarket===r.c)&&(!rdParty||r.kind==='派对')&&(!query||[r.n,r.metric,r.buyer,r.prod,r.remark,rdAlias(r),M[r.c][0],groups.find(g=>g.id===r.group)?.en].join(' ').toLowerCase().includes(query.toLowerCase().trim())))
+function rdRows(q=''){
+ let base=scout.pool.filter(r=>(!rdMarket||rdMarket===r.c)&&(!q||[r.n,r.metric,r.buyer,r.prod,r.remark,rdAlias(r),M[r.c][0],groups.find(g=>g.id===r.group)?.en].join(' ').toLowerCase().includes(q)))
  const mul=rdWhat==='low'?.5:rdWhat==='high'?1.5:1
  base=base.map(r=>({...r,forecast:r.base+r.delta*mul,delta:r.delta*mul,pt:r.pt==null?null:r.pbase+r.pdelta*mul,pdelta:r.pdelta==null?null:r.pdelta*mul}))
- if(rdTab===0)base=base.filter(r=>r.total!=null)
+
  return base.sort((a,b)=>(b[rdSort]??-Infinity)-(a[rdSort]??-Infinity)||(b.delta-a.delta))
 }
-function radar(){
- $('#title').textContent='活动增长与选品'
- $('#counts').textContent=scout.pool.length+' 条活动记录 · '+scout.pool.filter(r=>r.total!=null).length+' 个选品方案'
- const button=(k,v,n,state)=>`<button data-r${k}="${v}" class="${active(state)}" aria-pressed="${state}">${n}</button>`
- const list=rdRows()
- const trade=rdTab===2
- const hi=list.find(x=>x.total!=null)
- const best=hi&&hi.total!=null?hi:null
- const activeData=rdTab===1
- $('#results').innerHTML=`<div class="radar">
- <div class="rtools"><div>${['选品总榜','全部活动','出口交叉验证'].map((s,i)=>button('tab',i,s,rdTab===i)).join('')}</div><div>${button('geo','','五国',!rdMarket)}${areas.map(c=>button('geo',c,flag(c)+M[c][0],rdMarket===c)).join('')}</div></div>
- <div class="rtools rfilter"><div>${button('party',0,'全部',!rdParty)}${button('party',1,'派对与活动',rdParty)}</div>
- ${trade?'':`<div><select id="rsense" aria-label="预测增量情景">${[['base','基准预测'],['low','增量减半'],['high','增量 × 1.5']].map(([v,n])=>'<option value="'+v+'" '+(v===rdWhat?'selected':'')+'>'+n+'</option>').join('')}</select></div>`}
- <select id="rorder" aria-label="排序指标">${(trade?[['yoy','出口同比'],['diff','出口新增金额'],['amt','出口金额'],['cagr','3年复合增速']]:rdPg.filter(([v])=>!activeData||['activity','growth','delta','forecast'].includes(v))).map(([v,n])=>'<option value="'+v+'" '+(v===rdSort?'selected':'')+'>'+n+' ↓</option>').join('')}</select></div>
- ${trade?shipBoard():`
- ${rdTab===0&&best?`<div class="rsuggest"><div><div class="eyebrow">当前排序首位　·　${M[best.c][0]} / ${best.period}</div><h2>${best.n}　<span>→</span>　${best.prod}</h2><p>先找${best.buyer}核实预算。 ${best.gates.join(' · ')||'仍需实际订单和供应商报价。'}</p></div>
- <div class="rnums"><div>历史变化<b>${best.growth==null?'—':signed(best.growth)}</b></div><div>产品预测 TAM<b>${scMoney(best.pt)}</b></div><div>预计新增<b>${scMoney(best.pdelta)}</b></div></div></div>`:''}
- <div class="rsay">按各来源最新完整期往后推 12 个月，单位为美元。TAM 覆盖所列人群的用品采购情景，未覆盖全部消费。英格兰活跃人群、协会会员、单场客流的范围不同。点击一行可查看计算、产品建议和证据。缩略图含 AI 示意。</div>
- <details class="rmethod"><summary>总分怎么算？预测与证据说明</summary>
+function methods(){return `<details class="rmethod"><summary>总分怎么算？预测与证据说明</summary>
  <p>总分 = 活动分 × 55% ＋ 产品分 × 45%，再应用证据上限。总分用于决定先找谁询价，不能替代首批利润审核。情景开关只变预测金额，评分固定在基准情景。</p>
  <p>活动分共 100 分。现有用品 TAM 25 分，预计净增 30 分，预测增速 20 分，证据 25 分。金额项按 ln(1 + 金额 ÷ 1,000) 相对满分截点缩放，前两项截点为 $3,000 万和 $300 万，增速 12% 封顶，非正增长项得零。</p>
  <p>产品分共 100 分。预测产品 TAM 30 分，按同样对数方法以 $300 万封顶。补购频率 20 分、竞争余地 20 分、轻资产适配 15 分、利润验证 15 分。前三项从 1–5 档按比例计分，通用、同质、易压价的产品竞争余地偏低。利润项用原方案售罄利润率乘 40（最高 15 分），跨国引用乘 20（最高 6 分），无成本方案得零。跨国、跨用途需重核利润。</p>
  <p>人数基数 × 人均年度周边采购预算 = 当前活动用品 TAM。基数 × (1 + 预测增长) × 年购买率 × 年购买次数或件数 × 未税批价 = 产品预测 TAM。新增 TAM = 预测值 − 当前值。价格、频次、渗透率固定，未叠加历史增速。用品预算、采购率、打分和保留比例均为分析假设。</p>
  <p>只把历史变化的一部分带入下一期。显著上升或下降保留 50%，会员记录 45%，未显著 15%，代理 20%，单期 0%，基准限制 −15% 到 +20%。哈塔桨板按每天换算，线上沙滩预订和沙特娱乐口径变化分别只设 +3%、+2%。证据依次得 25、21、14、10、6 分。意大利旧一年的注册统计再减 6 分。海湾板网球因两期玩家估计口径与场地走势不一致，增长按零保守处理。</p>
- <p>有当地手胶、干袋或浴巾样本且按原试报价给买家留下的未税转售空间低于 30%，总分最高 79。赛艇含室内设备，干袋关联弱，最高 60。其他商品缺同口径价格，未触发此项不代表安全。新品未核价或仅有客流代理时总分最高 69，单期最高 55，原产品未过优先门槛时最高 74。无具体产品的行仅在全部活动中出现，暂按 $15 的统一用品预算试算。英格兰样本不足的缺失项未作零值。不同运动和活动可重复计算同一人，切勿相加。</p>
- <p>原 23 款的首批测算在“原案排名”。“场景选品”另用年度参与人口和统一假设做五国横向测试，不能和本榜的可观测人群直接相加。未覆盖所有小众活动，中东场景样本明显少于欧洲。</p></details>
- <div class="rgridList ${activeData?'actOnly':''}"><div class="rrline rrtitles"><span>活动与市场 · ${list.length} 项</span><span>基数 / 历史变化</span><span>活动预测 / 新增</span><span>${activeData?'数据覆盖':'产品预测 / 新增'}</span><span>活动 / 产品</span><span>${activeData?'活动分':'总分'}</span></div>
- ${list.slice(0,rdLimit).map(r=>radarLine(r,activeData)).join('')||'<p>没有匹配项，请切换至全部活动或清除筛选。</p>'}</div>
- ${list.length>rdLimit?button('more',1,'展开其余 '+(list.length-rdLimit)+' 项 ↓',false):''}`}</div>`
- $('#rorder').onchange=e=>{rdSort=e.target.value;radar()}
- if($('#rsense'))$('#rsense').onchange=e=>{rdWhat=e.target.value;radar()}
- $('.radar').onclick=e=>{
- const b=e.target.closest('button')
- if(!b)return
- const d=b.dataset
- if('rtab'in d){rdTab=+d.rtab;rdSort=['total','activity','yoy'][rdTab]}
- else if('rgeo'in d)rdMarket=d.rgeo
- else if('rparty'in d)rdParty=!!+d.rparty
- else if('rmore'in d){rdLimit=500;radar();return}
- else if(d.rgo){topic=d.rgo;focusId=d.pick||groups.find(g=>g.id===topic).products[0];reset(3);window.scrollTo(0,0);return}
- else return
- rdLimit=18;radar()
- }
-}
+ <p>有当地手胶、干袋或浴巾样本且按原试报价给买家留下的未税转售空间低于 30%，总分最高 79。赛艇含室内设备，干袋关联弱，最高 60。其他商品缺同口径价格，未触发此项不代表安全。新品未核价或仅有客流代理时总分最高 69，单期最高 55，原产品未过优先门槛时最高 74。无具体产品的行仅在补充活动中出现，暂按 $15 的统一用品预算试算。英格兰样本不足的缺失项未作零值。不同运动和活动可重复计算同一人，切勿相加。</p>
+ <p>点击照片查看 23 款商品的首批测算。五国对比另用年度参与人口和统一假设，不能和卡片的观测样本相加。未覆盖所有小众活动，中东场景样本明显少于欧洲。</p></details>`}
 function radarLine(r,actOnly){
  const total=actOnly?r.activity:r.total
  const term=r.growth==null?'缺上期':signed(r.growth)
@@ -722,11 +695,12 @@ function radarLine(r,actOnly){
  <p>活动分 ${r.activity}　规模 / 增量 / 增速 / 证据<br><b>${r.ac.join('　+　')}</b></p></article>
  <article>${notes?`<b>02　${r.prod} · ${r.buyer}</b><p>按 ${pct(r.take)} 采购比例 × 年均 ${r.times} 个销售单位 × ${usd(r.price,2)} 推算。现有产品规模 ${scMoney(r.pbase)}，下一期 ${scMoney(r.pt)}，增量 ${scMoney(r.pdelta)}。</p>
  ${r.check?`<p class="deal">转售核价　${ref(r.check.brand+' '+r.check.retail,r.check.url)}。按含税零售样本及原汇率折算，渠道余量约 ${pct(r.check.margin)}。若给买家留 30%，未税试报价应 ≤ ${usd(Math.floor(100*r.check.cap)/100)}。品牌、款式与促销有差异，核实后再接单。</p>`:''}<p>产品分 ${r.product}　规模 / 补购 / 竞争余地 / 轻资产 / 利润<br><b>${r.pc.join('　+　')}</b></p><p>综合 ${r.total} 分　${r.gates.join(' · ')||'试单前复核报价'}${r.cap<100?' · 上限 '+r.cap:''}</p>
- <button data-rgo="${r.group}" data-pick="${r.key||''}">看五国场景与产品 ↗</button>`:'暂无产品方案，先验证买家、采购频率和销售单位。'}</article></div></details>`
+ <button data-rgo="${r.group}" data-pick="${r.key||''}">看产品测算 ↓</button>`:'暂无产品方案，先验证买家、采购频率和销售单位。'}</article></div></details>`
 }
 function shipBoard(){
+ const rdSort=shipSort
  const j=areas.indexOf(rdMarket)+1
- const list=scout.exports.filter(x=>(!rdParty||x.n.startsWith('派对'))&&(!query||[x.n,x.h,x.scope].join(' ').includes(query))).map(x=>{const v=x.values[j];return {...x,v,amt:v[3],diff:v[2]&&v[3]?v[3]-v[2]:null,yoy:v[2]&&v[3]?v[3]/v[2]-1:null,cagr:v[0]&&v[3]?(v[3]/v[0])**(1/3)-1:null}}).sort((a,b)=>(b[rdSort]??-Infinity)-(a[rdSort]??-Infinity))
+ const list=scout.exports.filter(x=>(!kind||(kind==='派对')===x.n.startsWith('派对'))&&(!query||[x.n,x.h,x.scope].join(' ').includes(query))).map(x=>{const v=x.values[j];return {...x,v,amt:v[3],diff:v[2]&&v[3]?v[3]-v[2]:null,yoy:v[2]&&v[3]?v[3]/v[2]-1:null,cagr:v[0]&&v[3]?(v[3]/v[0])**(1/3)-1:null}}).sort((a,b)=>(b[rdSort]??-Infinity)-(a[rdSort]??-Infinity))
  return `<p class="rsay">按中国出口目的地汇总 · ${rdMarket?M[rdMarket][0]:'五国合计'} · ${list.length} 个用品方向。可用于判断中国供应链是否已在放量。金额也受价格、替代采购和转口影响，不作为活动增长或单品销量。点击行查看原始数据。</p>
  <div class="rrline rrtitles"><span>活动 / 关联用品</span><span>2025 出口</span><span>同比增量</span><span>同比增速</span><span>3 年复合</span><span>走势</span></div>
  ${list.map(r=>`<details class="rr"><summary class="rrline"><span><b>${r.n}</b><small>${r.scope}</small></span><span>${scMoney(r.amt)}</span><span class="${tone(r.diff)}">${scMoney(r.diff)}</span><span>${r.yoy==null?'—':signed(r.yoy)}</span><span>${r.cagr==null?'—':signed(r.cagr)}</span><span>${r.v.includes(null)?'缺数':spark(r.v)}</span></summary><div class="rsay">HS ${r.h}　${r.v.map((n,i)=>ref((2022+i)+' 年 '+scMoney(n),tradeUrl(r.h,2022+i))).join('　')}　缺报不作零。</div></details>`).join('')}`
@@ -742,7 +716,7 @@ function rdAlias(r){
 }
 
 const scout=DB.scout,areas=scout.codes,groups=scout.groups
-let topic='pad',focusId='s1',countryIndex=2,discount=0,sceneQuery='',conservative=false
+let topic='',focusId='',discount=0,conservative=false
 const scUSD=n=>n>=1e6?'$'+(n/10000).toFixed(0)+'万':n>=10000?'$'+(n/10000).toFixed(1)+'万':usd(n,0)
 const humans=n=>n>=10000?(n/10000).toLocaleString('zh-CN',{maximumFractionDigits:1})+'万':fmt(Math.round(n))
 const signed=n=>(n>0?'+':'')+pct(n)
@@ -752,9 +726,9 @@ function tradeUrl(h,y){return 'https://comtradeapi.un.org/public/v1/preview/C/A/
 function under(g){return g.id==='pad'?'FIP 2025 业余玩家估计，英国用 LTA 大不列颠过去一年至少打过一次的人数，覆盖较宽。各国口径不完全一致。':'按 2024 年常住人口 × '+g.rate+'% 假设年度参与率，五国统一设定。仅供比较人口基数，对旅游、外来客和渗透差异较大的市场误差可能更大。'}
 function marketRead(g){
  const year=g.id==='run'?'2024 → 2025 同一赛事，比较组别因国家而异。':g.id==='pad'?'场地为各期报告之间的累计变化，英国为年参与人数变化。':'只展示有出处的当地指标，空白地区不推断增长。'
- return `<section class="lens"><div class="sbrief"><span class="eyebrow">01　活动与人群</span><h2>${g.name} <small>${g.en}</small></h2><strong>${g.persona}</strong><p>${g.why}</p><p><b>先找谁</b>　${g.buyer}</p><div class="splay">${g.play}</div></div>
+ return `<section class="lens"><div class="sbrief"><span class="eyebrow">01　活动与人群 · 五国对比</span><h2>${g.name} <small>${g.en}</small></h2><strong>${g.persona}</strong><p>${g.why}</p><p><b>先找谁</b>　${g.buyer}</p><div class="splay">${g.play}</div></div>
  <div class="sdata"><div class="srow shead"><span>市场</span><span>活动人群</span><span>用品 TAM</span><span>当地趋势 · 点击数字查来源</span></div>
- ${areas.map((c,i)=>{const sig=g.signals[i];return `<div class="srow"><b>${flag(c)}${M[c][0]}</b><span>${humans(g.people[i])}人</span><span>${scUSD(g.people[i]*g.budget)}</span><span class="ev ${sig?sig[2]:''}">${sig?ref(sig[0],sig[1][0])+(sig[1].length>1?' '+ref('补充',sig[1][1]):''):'暂无当地增长证据'}</span></div>`}).join('')}
+ ${areas.map((c,i)=>{const sig=g.signals[i];return `<div class="srow ${rdMarket===c?'marked':''}"><b>${flag(c)}${M[c][0]}</b><span>${humans(g.people[i])}人</span><span>${scUSD(g.people[i]*g.budget)}</span><span class="ev ${sig?sig[2]:''}">${sig?ref(sig[0],sig[1][0])+(sig[1].length>1?' '+ref('补充',sig[1][1]):''):'暂无当地增长证据'}</span></div>`}).join('')}
  <div class="smemo">${year}${g.id==='hike'?' '+ref('Strava 全球样本',scout.refs.strava):''} <br><b>${g.id==='pad'?'人群有调查依据':'人群为假设情景'}</b> · ${under(g)} 年用品 TAM 暂按每人 $<b>${g.budget}</b> 批发预算估算，不含活动报名、酒店与服务收入。</div>
  <details><summary>人群基数、误差和资料来源</summary><p>${g.rate?'人口近似值依次为 '+scout.pop.map((x,i)=>M[areas[i]][0]+humans(x)).join('、')+'。'+ref('世界银行人口',scout.refs['wbg.0']):'FIP 报告的英国表格与人均球场比不一致，改用 '+ref('LTA 年报',scout.refs['pduk.1'])+'。'+ref('FIP 2025',scout.refs['pa.0'])} 预算是选品假设，非消费调查。以基准的 0.5–1.5 倍做敏感性测试，各项人群重叠，禁止相加。现场人数、协会会员和场地增速只作旁证，不代入全国人口增长。</p>${g.signals.map((s,j)=>s?'<p>'+M[areas[j]][0]+'　'+s[1].map((u,i)=>ref('来源 '+(i+1),u)).join('　')+'</p>':'').join('')}</details></div></section>`
 }
@@ -764,8 +738,8 @@ function spark(v){
 }
 function scBox(g,t){
  const p=scProduct(g,t.id),a=t.activity
- const rows=p.markets.map((r,j)=>`<div class="rgrid"><span>${flag(areas[j])}${M[areas[j]][0]}</span><b>${scUSD(r.tam*(conservative?.5:1))}</b><span class="${tone(r.yoy)}">${spark(r.vals)}</span><span class="${tone(r.yoy)}">${signed(r.yoy)}</span><span class="${tone(r.cagr)}">${signed(r.cagr)}</span></div>`).join('')
- return `<article class="sbox"><div class="sintro"><button data-id="${t.id}" class="simage"><img loading="lazy" src="${images[t.imgs[0]]}" alt="${t.name}">${badge(t)}${t.batch?'<small>AI 示意</small>':''}</button><div><div class="sform">${p.form} · ${t.category||t.cat}</div><button class="stitle" data-id="${t.id}">${['tennis','bad','pick'].includes(g.id)?'三卷吸汗手胶':t.name} ↗</button><p>${p.test}</p><small>${M[t.c][0]}原案 · 售罄利润 <b>${usd(t.m.first,0)} / ${pct(t.m.profitRate)}</b></small></div></div>
+ const rows=p.markets.map((r,j)=>`<div class="rgrid ${rdMarket===areas[j]?'marked':''}"><span>${flag(areas[j])}${M[areas[j]][0]}</span><b>${scUSD(r.tam*(conservative?.5:1))}</b><span class="${tone(r.yoy)}">${spark(r.vals)}</span><span class="${tone(r.yoy)}">${signed(r.yoy)}</span><span class="${tone(r.cagr)}">${signed(r.cagr)}</span></div>`).join('')
+ return `<article class="sbox" id="sku-${t.id}"><div class="sintro"><button data-id="${t.id}" class="simage"><img loading="lazy" src="${images[t.imgs[view?t.imgs.length-1:0]]}" alt="${t.name}">${badge(t)}${t.batch?'<small>AI 示意</small>':''}</button><div><div class="sform">${p.form} · ${t.category||t.cat}</div><button class="stitle" data-id="${t.id}">${['tennis','bad','pick'].includes(g.id)?'三卷吸汗手胶':t.name} ↗</button><p>${p.test}</p><small>${M[t.c][0]}样本 · 售罄利润 <b>${usd(t.m.first,0)} / ${pct(t.m.profitRate)}</b></small></div></div>
  <div class="sscope">年度产品 TAM · 批发情景　<span>出口参照 HS ${p.hs}　${p.hn}</span></div>
  <div class="rgrid rhead"><span>国家</span><span>产品 TAM</span><span>出口走势</span><span>25 同比</span><span>3年复合</span></div>${rows}
  ${p.retail?retailBlock(p,t):''}<div class="smemo">活动人群 × ${+(p.a*(conservative?.5:1)).toFixed(4)}% 年采购比例 × ${p.q} ${t.unit} × ${usd(t.m.unit,2)}。各国先用同一未税批价。</div>
@@ -774,8 +748,8 @@ function scBox(g,t){
  ${p.markets.map((r,j)=>{let c=areas[j],s=p.words[j],url='https://trends.google.com/trends/explore?date=today%205-y&geo='+(c==='UK'?'GB':c)+'&q='+encodeURIComponent(s);return `<p><b>${M[c][0]}</b>　${r.vals.map(x=>(x/1e6).toFixed(2)).join(' → ')}<br>${ref(s,url)}　${p.retail?ref(p.retail[j][2]+' '+p.retail[j][1],p.retail[j][0]):''}</p>`}).join('')}
  <p>${p.retail?({s1:'手胶三卷装',m3:'微纤维巾 110 × 175 cm',m5:'干袋 10 L'})[t.id]+'。零售款品牌、功能、促销有差异，未用零售价代替批发价。':''}</p>
  <p>联合国 Comtrade　${[2022,2023,2024,2025].map(y=>ref(y+'',tradeUrl(p.hs,y))).join('　')}</p>
- <p>原市场深研为 ${M[t.c][0]} ${miniUSD(t.m.tam)}，按家庭、机构或玩家估算。此处统一按活动人群自上而下比较，因此数值可能不同。两套口径独立，原排名不变。</p></details>
- <div class="sbuttons"><button data-id="${t.id}">${M[t.c][0]}原案与供应链 ↗</button><button data-runmodel="${t.id}">比较多国利润 ↓</button></div></article>`
+ <p>原市场深研为 ${M[t.c][0]} ${miniUSD(t.m.tam)}，按家庭、机构或玩家估算。此处统一按活动人群自上而下比较，因此数值可能不同。两套口径独立，不能相加。</p></details>
+ <div class="sbuttons"><button data-id="${t.id}">${M[t.c][0]}成本与供应链 ↗</button><button data-runmodel="${t.id}">比较多国利润 ↓</button></div></article>`
 }
 function calcMarkets(t,n,cut=0){
  const {m,u,qty}=t,p=m.unit,rate=u[9],extra=.25,fee=100
@@ -799,44 +773,158 @@ function modelBlock(g){
  <p class="splay">增加第二国后预计利润${diff>=0?'增加':'减少'} ${usd(Math.abs(diff),0)}。${need>qty-cases[1].home?'本批剩余量无法覆盖第二国的新增成本和原市场少卖的利润，先向海外买家询价。':'第二国至少需新增 '+need+' '+t.unit+' 才比单国更赚，先拿到足量订单再分运。'}${t.custom===2?' 深度定制尚未计入各国重新开发费用，跨国结果偏乐观。':''}</p>
  <p class="smemo">情景演算，未取得海外采购承诺。固定 240 家开发上限，按国家均分，原国最多联系 ${m.touch} 家，转化 ${m.win}%，每家 ${m.buy} ${t.unit}。新国假设每联系 120 家成交 1 家，采购量同原国，每国额外花 $100 送样与适配、每${t.unit}增加 $0.25 分运费。先满足原国，余量分给新国。<br>预计利润仅扣已售货物成本、销售预留和全部启动支出，利润率按已售收入算。现金差额再扣未售存货成本。未计固定人工、融资和所得税。各国运税、合规、交期和渠道折扣待实报，以上数值不作订单预测。 ${ref('出口定价因素',scout.refs['exps.0'])}</p>`
 }
-function discover(){
- const q=query.trim().toLowerCase()
- const found=groups.filter(g=>[g.name,g.en,g.persona,g.buyer,g.label,...g.products.flatMap(i=>{const t=byId(i);return t?[t.name,t.en,t.activity.aliases,t.activity.cn,t.activity.en,...scProduct(g,i).words]:[ideaTitle[i],...scProduct(g,i).words]})].join(' ').toLowerCase().includes(q))
- $('#title').textContent='从活动看市场'
- $('#counts').textContent='16 个场景 · 5 国对比'
- if(!found.length){$('#results').innerHTML='<div class="empty"><h2>未找到相关场景</h2><button data-tab="3">查看全部场景</button></div>';return}
- const g=found.find(a=>a.id===topic)||found[0]
- shown=g.products.map(byId).filter(Boolean)
- if(!g.products.includes(focusId))focusId=g.products[0]
- const rail=found.map(x=>`<button data-topic="${x.id}" aria-pressed="${g===x}" class="${active(g===x)}">${x.name}<small>${x.label}</small></button>`).join('')
- $('#results').innerHTML=`<div class="scout"><div class="srail">${rail}</div>
- ${marketRead(g)}
- <div class="szhead"><div><span class="eyebrow">02　产品与五国规模</span><h2>${g.products.length} 款产品，先验证哪一款？</h2></div>
+function productSection(g){
+ return `<div class="szhead"><div><span class="eyebrow">02　产品与五国规模</span><h2>${g.products.length} 款产品，先验证哪一款？</h2></div>
  <div class="squick">${['基准采购率','采购率减半'].map((s,i)=>`<button data-sensitivity="${i}" class="${active(+conservative===i)}">${s}</button>`).join('')}</div></div>
  <p class="smemo lead">表内 TAM 是年度批发额情景。右侧增速来自<strong>中国对该国的相关品类出口额</strong>，不代表单品销量或搜索增速。2025 同比对比 2024，复合增速覆盖 2022–25 年。相同 HS 共用数据，宽泛类别仅供参考。 ${ref('UN Comtrade',scout.refs['comd.0'])}</p>
  <div class="sboxes">${g.products.map(i=>byId(i)?scBox(g,byId(i)):newIdea(g,i)).join('')}</div>
  <details class="rules"><summary>如何选通用款和细分款？</summary><p>优先锁定同一类买家会反复遇到的具体问题。能用通用底款解决，就只换标签和包装。只有买家肯为专用功能预付，且多收的钱足以覆盖改款、测试、起订和余货成本，才单独开发。</p><p>原品类与利润评分仅对应最初研究国，跨国先核经销商采购价、交付成本和回款。筛查用的出口大类可能包含大量无关商品，HS 代号不作为报关建议。采购率按每百名参与者对应的年购买次数或机构分摊次数假设，未由销量反推。人均预算和采购率分别估计，场景内产品并未覆盖全部预算。 ${ref('出口市场调研',scout.refs['exps.1'])} · ${ref('搜索指数口径',scout.refs['treg.0'])}</p></details>
- <section id="simulator">${shown.length?modelBlock(g):''}</section></div>`
- const model=$('#simulator');if(!shown.length)model.hidden=true
- const refresh=()=>{model.innerHTML=modelBlock(g);$('#modelpick').onchange=e=>{focusId=e.target.value;refresh()}}
- if(shown.length)refresh()
- $('.scout').onclick=e=>{
- const b=e.target.closest('button');if(!b)return
- const d=b.dataset
- if(d.topic){topic=d.topic;focusId=groups.find(x=>x.id===topic).products[0];discount=0;const left=$('.srail').scrollLeft;discover();$('.srail').scrollLeft=left}
- if('sensitivity'in d){const top=$('.scout .szhead').getBoundingClientRect().top;conservative=!!+d.sensitivity;discover();window.scrollBy(0,$('.scout .szhead').getBoundingClientRect().top-top)}
- if(d.runmodel){focusId=d.runmodel;refresh();model.scrollIntoView({block:'start'})}
- if('cut'in d){discount=+d.cut;refresh()}
- }
+ <section id="simulator" ${currentItems.length?'':'hidden'}></section>`
 }
-
 const ideaTitle={chalk:'可洗粉袋内胆',golfcloth:'双面清洁球巾',scorecard:'可擦分组计分卡'}
 function newIdea(g,i){
  const p=scProduct(g,i)
- return `<article class="sbox"><span class="eyebrow">待核价概念 · 未纳入原 23 款利润排名</span><h2>${ideaTitle[i]}</h2><p>${p.test}</p><div class="smemo">情景批价 ${usd(p.price)}，每年采购比例 ${pct(p.a/100)}，年均 ${p.q} 件。出口参照 HS ${p.hs} · ${p.hn}</div><div class="rgrid rhead"><span>国家</span><span>产品 TAM</span><span>出口走势</span><span>25 同比</span><span>3年复合</span></div>${p.markets.map((r,j)=>`<div class="rgrid"><span>${flag(areas[j])}${M[areas[j]][0]}</span><b>${scUSD(r.tam*(conservative?.5:1))}</b><span class="${tone(r.yoy)}">${spark(r.vals)}</span><span>${signed(r.yoy)}</span><span>${signed(r.cagr)}</span></div>`).join('')}<p class="smemo">${[2022,2023,2024,2025].map(y=>ref('出口数据 '+y,tradeUrl(p.hs,y))).join('　')}</p></article>`
+ return `<article class="sbox" id="sku-${i}"><span class="eyebrow">待核价概念 · 暂无实物图与利润测算</span><h2>${ideaTitle[i]}</h2><p>${p.test}</p><div class="smemo">情景批价 ${usd(p.price)}，每年采购比例 ${pct(p.a/100)}，年均 ${p.q} 件。出口参照 HS ${p.hs} · ${p.hn}</div><div class="rgrid rhead"><span>国家</span><span>产品 TAM</span><span>出口走势</span><span>25 同比</span><span>3年复合</span></div>${p.markets.map((r,j)=>`<div class="rgrid ${rdMarket===areas[j]?'marked':''}"><span>${flag(areas[j])}${M[areas[j]][0]}</span><b>${scUSD(r.tam*(conservative?.5:1))}</b><span class="${tone(r.yoy)}">${spark(r.vals)}</span><span>${signed(r.yoy)}</span><span>${signed(r.cagr)}</span></div>`).join('')}<p class="smemo">${[2022,2023,2024,2025].map(y=>ref('出口数据 '+y,tradeUrl(p.hs,y))).join('　')}</p></article>`
 }
 function retailBlock(p,t){
 return `<details><summary>买家有多少转售空间？</summary><p>按含税零售样本扣标准税率，再减原国试报的等值批价，除以未税零售价。未扣渠道开支，非出口商利润。低于 30% 先重新询价。零售样本仅供试算。</p>${p.retail.map(([url,price,label],j)=>{const c=areas[j],m=M[c],num=Number(price.replace(/[^0-9.]/g,'')),margin=1-t.m.unit*m[2]*(1+m[3])/num;return '<p>'+M[c][0]+'　'+ref(price,url)+'　'+pct(margin)+'　'+(margin<.3?'先核价':'可询盘')+'　'+ref('税率假设 '+pct(m[3]),scout.radarRefs[['vateu.0','vateu.0','vatuk.0','vatae.0','vatsa.0'][j]])+'</p>'}).join('')}</details>`
+}
+
+let currentItems=[],onlySaved=false,albumOpen=false,albumGeo='',expanded=false,kind=''
+const opts=(rows,v)=>rows.map(([k,s])=>`<option value="${k}" ${k===v?'selected':''}>${s}</option>`).join('')
+const pill=(k,v,s,on)=>`<button data-${k}="${v}" class="${active(on)}" aria-pressed="${on}">${s}</button>`
+const hasText=(q,...fields)=>fields.join(' ').toLowerCase().includes(q)
+const matchesProduct=(t,q)=>hasText(q,t.name,t.en,t.cat,t.activity.aliases,t.activity.cn,t.activity.en,M[t.c][0])
+function resetBoard(){
+ view=0;query=$('#search').value=topic=rdMarket=albumGeo=kind=focusId=''
+ onlySaved=expanded=albumOpen=conservative=false
+ breadthIx=levelIx=-1;viable=false;discount=0;rdSort='total';rdWhat='base';shipSort='yoy';render()
+}
+function albumItems(){
+ const q=query.trim().toLowerCase()
+ return countries.flatMap(c=>all.filter(t=>t.c===c&&qualifies(t)&&(!albumGeo||albumGeo===c)&&(!onlySaved||saved(t))&&(!kind||groups.some(g=>g.products.includes(t.id)&&((kind==='派对')===['party','event','games'].includes(g.id))))&&(!q||matchesProduct(t,q)||groups.some(g=>g.products.includes(t.id)&&hasText(q,g.name,g.en)))))
+}
+function updateAlbum(){
+ const el=$('#album');if(!el)return
+ el.hidden=!albumOpen
+ for(const b of document.querySelectorAll('[data-album],[data-saved]')){
+  const on=albumOpen&&('saved'in b?onlySaved:!onlySaved)
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)
+ }
+ if(!albumOpen){el.innerHTML='';return}
+ const items=albumItems()
+ el.innerHTML=`<div class="albumHead"><b>${onlySaved?'我的收藏':'各国选品照片'} · ${items.length} 款</b>
+ <select id="picGeo" aria-label="照片调研国家">${opts([['','所有调研国'],...areas.map(c=>[c,M[c][0]])],albumGeo)}</select>
+ <button data-hidealbum>收起 ↑</button></div>
+ <div class="albumFilter squick">
+ ${[['breadth',breadth,breadthIx],['level',level,levelIx]].map(([key,arr,v])=>'<div>'+arr.map((n,j)=>pill(key,j,n,j===v)).join('')+'</div>').join('')}
+ ${pill('viable',1,'压力后仍盈利',viable)}<button data-tam>试销标准 ↗</button></div>
+ <div class="albumGrid ${view?'product':''}">${items.map(t=>card(t).replace('<span class="name">','<span class="name"><small>'+M[t.c][0]+'</small> ')).join('')}</div>${items.length?'':'<p>暂无匹配产品。可调整国家、搜索词或点击照片上的书签收藏。</p>'}`
+ $('#picGeo').onchange=e=>{albumGeo=e.target.value;updateAlbum()}
+}
+function ranked(q){
+ const data=rdRows(),matches=rdRows(q)
+ return groups.flatMap(g=>{
+  if(kind&&((kind==='派对')!==['party','event','games'].includes(g.id)))return []
+  const broad=hasText(q,g.name,g.en,g.persona,g.buyer,g.label)||g.products.some(i=>byId(i)?matchesProduct(byId(i),q)||hasText(q,...scProduct(g,i).words):hasText(q,ideaTitle[i]))
+  const specific=matches.filter(r=>r.group===g.id)
+  const rows=specific.length?specific:broad?data.filter(r=>r.group===g.id):[]
+  return broad||rows.length?[{g,rows,r:rows[0]}]:[]
+ }).sort((a,b)=>(b.r?.[rdSort]??-Infinity)-(a.r?.[rdSort]??-Infinity)||(b.r?.delta??-Infinity)-(a.r?.delta??-Infinity))
+}
+function topicCard({g,r},selected){
+ const label=rdPg.find(x=>x[0]===rdSort)[1]
+ const stat=r&&(['total','product','activity'].includes(rdSort)?r[rdSort]+' 分':rdSort==='growth'?(r.growth==null?'—':signed(r.growth)):scMoney(r[rdSort]))
+ const money=rdSort==='pdelta'?'pt':'pdelta'
+ return `<button data-topic="${g.id}" class="${active(selected)}" aria-pressed="${selected}">
+ <span><b>${g.name}</b><strong title="${label}">${stat||'—'}</strong></span>
+ ${r?`<small>${flag(r.c)}<span>${M[r.c][0]} · ${r.n}</span><em class="${tone(r.growth)}">${rdSort==='growth'?r.total+' 分':r.growth==null?'缺上期':signed(r.growth)}</em></small>
+ <small><span>活动 ${r.activity} / 产品 ${r.product}</span><i>${money==='pt'?'预测 ':'增量 '}${scMoney(r[money])}</i></small>`:`<small>该国暂无评分样本</small><small>可看五国测算与 ${g.products.length} 款产品</small>`}
+ </button>`
+}
+function scores(rows,extra=false){
+ if(!rows.length)return ''
+ return `<details class="radar sourceList ${extra?'actOnly':''}"><summary>${extra?'补充活动 · 暂无对应产品':'本场景的增长数据、评分和来源'}（${rows.length} 条）</summary>
+ <div class="rrline rrtitles"><span>活动与市场</span><span>基数 / 历史变化</span><span>活动预测 / 新增</span><span>${extra?'数据覆盖':'产品预测 / 新增'}</span><span>活动 / 产品</span><span>${extra?'活动分':'总分'}</span></div>
+ ${rows.map(r=>radarLine(r,extra)).join('')}</details>`
+}
+function spotlight({g,r}){
+ const first=r?.key||g.products[0],t=byId(first),p=scProduct(g,first)
+ const title=r?.prod||t?.name||ideaTitle[first]
+ return `<div class="spot" id="spot">
+ <div class="spotCopy"><div class="eyebrow">${g.name}　/　${r?M[r.c][0]+' · '+r.n+' · '+r.period:'暂无当地可评分样本'}</div>
+ <h2>${title}</h2>
+ ${r?`<div class="spotStats">${[['综合分',r.total+' / 100'],['历史变化',r.growth==null?'缺上期':signed(r.growth)],['活动预测 TAM',scMoney(r.forecast)],['产品预测 TAM',scMoney(r.pt)]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')}</div>
+ <p>${r.metric} ${rdNum(r.old)} → ${rdNum(r.v)}，预计未来一年产品采购额${r.pdelta<0?'减少':'增加'} ${scMoney(Math.abs(r.pdelta))}。先找${r.buyer}核实预算。${r.gates.join(' · ')}</p>`:`<p>${p.test}　缺少本地可比数据，以下仅参考五国情景。</p>`}
+ ${t?`<button data-id="${first}" class="spotLink">${M[t.c][0]}成本样本 · 首批售罄利润 ${usd(t.m.first,0)} · 利润率 ${pct(t.m.profitRate)} ↗</button>`:'<b>概念待核价 · 暂无实物图</b>'}</div>
+ ${t?`<div class="photos">${[first,...g.products.filter(i=>i!==first)].map(i=>byId(i)).filter(Boolean).map(x=>`<div><button data-id="${x.id}" class="simage"><img src="${images[x.imgs[view?x.imgs.length-1:0]]}" alt="${x.name}">${badge(x)}<small>${M[x.c][0]} · ${x.name}${x.batch?' · AI 示意':''}</small></button>${saveBtn(x)}</div>`).join('')}</div>`:''}
+ </div>`
+}
+function discover(){
+ const q=query.trim().toLowerCase(),list=ranked(q),chosen=list.find(x=>x.g.id===topic)||list[0],g=chosen?.g
+ topic=g?.id||''
+ currentItems=g?g.products.map(byId).filter(Boolean):[]
+ if(g&&!g.products.includes(focusId))focusId=chosen.r?.key||g.products[0]
+ $('#title').textContent='场景选品'
+ $('#counts').textContent=list.length+' 个场景 · '+list.reduce((n,x)=>n+x.rows.length,0)+' 条评分记录'
+ const other=rdRows(q).filter(r=>!r.group&&(!kind||(kind==='派对')===(r.kind==='派对')))
+ $('#results').innerHTML=`<div class="scout">
+ <div class="boardTools"><div class="squick">${['',...areas].map(c=>pill('geo',c,c?flag(c)+M[c][0]:'五国',c===rdMarket)).join('')}</div>
+ <div class="squick"><select id="kind" aria-label="场景类型">${opts([['','全部场景'],['户外','运动与户外'],['派对','派对与活动']],kind)}</select>
+ <select id="rorder" aria-label="排序指标">${opts(rdPg.map(([k,n])=>[k,n+' ↓']),rdSort)}</select>
+ <select id="rsense" aria-label="预测增量情景">${opts([['base','基准预测'],['low','增量减半'],['high','增量 × 1.5']],rdWhat)}</select></div></div>
+ <div class="explain">各场景展示按所选指标排第一的样本。百分比为该样本的历史变化，增量为未来 12 个月产品 TAM 变化（美元）。</div>
+ <div class="srail ${expanded?'expanded':''}">${list.map(x=>topicCard(x,x===chosen)).join('')}</div>
+ ${list.length>4?`<button class="unfold" data-expand aria-expanded="${expanded}">${expanded?'收起场景 ↑':'展开全部 '+list.length+' 个场景 ↓'}</button>`:''}
+ <div class="albumBar"><div class="squick">${pill('album','',icon('grid',15)+' 各国照片',albumOpen&&!onlySaved)}${pill('saved','',icon('save',15)+' 收藏 '+stars.size,albumOpen&&onlySaved)}</div>
+ <div class="squick">${['场景图','产品图'].map((n,i)=>pill('photo',i,n,i===view)).join('')}</div></div>
+ <div id="album" hidden></div>
+ ${g?spotlight(chosen)+scores(chosen.rows)+marketRead(g)+productSection(g):'<div class="empty"><h2>暂无匹配场景</h2><button data-clearall>重置搜索和筛选</button></div>'}
+ <div class="supplement">${methods()}${scores(other,true)}
+ <details class="radar ships"><summary>中国出口数据与参考品类</summary><select id="shipOrder" aria-label="出口排序">${opts([['yoy','出口同比'],['diff','出口新增金额'],['amt','出口金额'],['cagr','3年复合增速']],shipSort)}</select><div id="ships"></div></details>
+ <details><summary>首年试购预算与现金回收</summary>${team()}</details>
+ <details><summary>沙特与阿联酋的试销条件</summary>${gulf()}</details></div></div>`
+ updateAlbum()
+ $('#ships').innerHTML=shipBoard()
+ $('#shipOrder').onchange=e=>{shipSort=e.target.value;$('#ships').innerHTML=shipBoard()}
+ $('#kind').onchange=e=>{kind=e.target.value;topic='';discover()}
+ $('#rorder').onchange=e=>{rdSort=e.target.value;topic='';discover()}
+ $('#rsense').onchange=e=>{rdWhat=e.target.value;discover()}
+ const model=$('#simulator')
+ function refresh(){
+  if(!currentItems.length)return
+  model.innerHTML=modelBlock(g)
+  $('#modelpick').onchange=e=>{focusId=e.target.value;refresh()}
+ }
+ refresh()
+ $('.scout').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return
+  const d=b.dataset
+  if(d.topic){
+   const wasExpanded=expanded;topic=d.topic;focusId='';discount=0;expanded=false;albumOpen=onlySaved=false;discover()
+   const area=$('.albumBar')
+   if(area.getBoundingClientRect().top>innerHeight-300||wasExpanded)area.scrollIntoView({block:'start'})
+  }
+  if('expand'in d){expanded=!expanded;discover();if(!expanded)$('.srail').scrollIntoView({block:'nearest'})}
+  if('geo'in d){rdMarket=albumGeo=d.geo;topic='';discover()}
+  if('album'in d||'saved'in d||'hidealbum'in d){
+   const fav='saved'in d
+   albumOpen=!('hidealbum'in d)&&(!albumOpen||onlySaved!==fav)
+   onlySaved=albumOpen&&fav;breadthIx=levelIx=-1;viable=false;albumGeo=onlySaved?'':rdMarket;updateAlbum()
+   if(albumOpen&&$('#album').getBoundingClientRect().top>innerHeight-210)$('.albumBar').scrollIntoView()
+  }
+  if('breadth'in d||'level'in d||'viable'in d){
+   if('breadth'in d)breadthIx=breadthIx===+d.breadth?-1:+d.breadth
+   if('level'in d)levelIx=levelIx===+d.level?-1:+d.level
+   if('viable'in d)viable=!viable
+   updateAlbum()
+  }
+  if('photo'in d){view=+d.photo;discover()}
+  if('sensitivity'in d){const top=$('.scout .szhead').getBoundingClientRect().top;conservative=!!+d.sensitivity;discover();window.scrollBy(0,$('.scout .szhead').getBoundingClientRect().top-top)}
+  if(d.rgo)$('#sku-'+(d.pick||g.products[0])).scrollIntoView()
+  if(d.runmodel){focusId=d.runmodel;refresh();model.scrollIntoView({block:'start'})}
+  if('cut'in d){discount=+d.cut;refresh()}
+ }
 }
 
 render()</script>
